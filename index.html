@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heart Disease Prediction System</title>
 
-    <!--  Chart.js Library -->
+    <!-- Chart.js Library -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
@@ -16,9 +16,39 @@
         .card{background:#fff;padding:20px;margin:15px 0;border-radius:14px; box-shadow:0 4px 10px rgba(0,0,0,.08)}
         h2{color:#c62828}
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-        input,select,button{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-        button{background:#c62828;color:#fff;border:none;cursor:pointer}
-        .result{font-size:20px;font-weight:bold;padding:12px;border-radius:10px;background:#e8f5e9}
+        input,select,button{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+        button{background:#c62828;color:#fff;border:none;cursor:pointer;font-size:16px;font-weight:bold}
+        button:hover{background:#b71c1c}
+        .result{font-size:20px;font-weight:bold;padding:12px;border-radius:10px;background:#e8f5e9;margin-top:10px}
+        
+        /* Doctor Recommendation Box Styling */
+        .doctor-box{
+            display:none;
+            margin-top:15px;
+            padding:15px;
+            border-radius:10px;
+            background:#fff3e0;
+            border-left:6px solid #e65100;
+        }
+        .doctor-card{
+            background:#fff;
+            padding:12px;
+            margin-top:10px;
+            border-radius:8px;
+            border:1px solid #ffe0b2;
+        }
+        .map-link{
+            display:inline-block;
+            margin-top:8px;
+            padding:6px 12px;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            border-radius:6px;
+            font-size:14px;
+        }
+        .map-link:hover{background:#0d47a1}
+
         table{width:100%;border-collapse:collapse}
         th,td{border:1px solid #ddd;padding:8px;text-align:center}
         th{background:#c62828;color:#fff}
@@ -57,10 +87,10 @@
 <div class="cover page">
     <p><b>Name:</b> SHIVAM VERMA</p>
     <p><b>Roll No:</b> 202310101110439</p>
-    <p><b>Subject:</b> SEMINAR</p>
-    <p><b>Subject Code:</b> UCS6702Pj</p>
-    <p><b>Group:</b> CX-65</p>
-    <p><b>Submitted by:</b> Dr. Mohad Nadem</p>
+    <p><b>Subject:</b> DATA MINING & DATA WAREHOUSING</p>
+    <p><b>Subject Code:</b> UCS7106</p>
+    <p><b>Group:</b> CX-75</p>
+    <p><b>Submitted by:</b> Er Arun Kumar Maurya</p>
 
     <button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button>
 </div>
@@ -70,14 +100,13 @@
     <div class="card">
         <h1>Project Overview</h1>
         <h2>Heart disease is one of the most hazardous diseases to human which shows the way to death all over the world since 15 years.</h2>
-        <h2>Many researches have been done with the techniques of knowledge discovery in various fields for Heart Disease prediction and have shown the acceptable levels of accuracy. </h2>
+        <h2>Many researches have been done with the techniques of knowledge discovery in various fields for Heart Disease prediction and have shown the acceptable levels of accuracy.</h2>
         <h2>By investigating the survey of those accuracy levels, this research paper is proposed to help doctors not only to diagnose and predict the heart disease by achieving accuracy levels but also helps to prescribe the medicine successfully according to the predicted disease.</h2>
         <h2>In this paper assessment is done by two methodologies, Artificial Neural Network (ANN) by testing the datasets, Case Based Reasoning (CBR) image similarity search by mapping the similarities of images of old patients that are stored in database for heart disease prediction.</h2>
         <h2>The result of the evaluation of CBR is also implemented for prescribing medicine from the history of old patients with GRNN and RBF successfully.</h2>
-        <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*L71aqkvo4f8UoHOh_usWFg.png">
-        <h1> KeyWords:<h1>
-            <h2>Artificial neural network (ANN), Case Based Reasoning (CBR), Generalized Regression Neural network (GRNN) and Radial basis function (RBF).</h2>
-
+        <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*L71aqkvo4f8UoHOh_usWFg.png" style="max-width:100%;">
+        <h1>KeyWords:</h1>
+        <h2>Artificial neural network (ANN), Case Based Reasoning (CBR), Generalized Regression Neural network (GRNN) and Radial basis function (RBF).</h2>
     </div>
 
     <div class="card grid">
@@ -146,8 +175,28 @@
         <div class="card">
             <h2>Patient Risk Prediction Demo</h2>
 
+            <!-- State & District Selection -->
+            <div class="grid">
+                <div>
+                    <label><b>Select State (राज्य चुनें):</b></label>
+                    <select id="stateSelect" onchange="updateDistricts()">
+                        <option value="">-- Select State --</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Bihar">Bihar</option>
+                    </select>
+                </div>
+                <div>
+                    <label><b>Select District (जिला चुनें):</b></label>
+                    <select id="districtSelect">
+                        <option value="">-- Select State First --</option>
+                    </select>
+                </div>
+            </div>
+
             <input type="number" id="age" placeholder="Age">
-            <input type="number" id="bp" placeholder="Blood Pressure">
+            <input type="number" id="bp" placeholder="Blood Pressure (Systolic)">
             <input type="number" id="chol" placeholder="Cholesterol">
             <input type="number" id="bmi" placeholder="BMI">
             <input type="number" id="sugar" placeholder="Blood Sugar">
@@ -161,18 +210,23 @@
             <button onclick="predictRisk()">Predict Risk</button>
 
             <div id="output" class="result">Enter data and click predict.</div>
+
+            <!-- DOCTOR RECOMMENDATION SECTION (Shows only when Risk is Medium or High) -->
+            <div id="doctorRecommendation" class="doctor-box">
+                <h3 style="margin-top:0;color:#d84315;">⚠️ Recommended Cardiologists (हृदय रोग विशेषज्ञ)</h3>
+                <p id="riskAdviceText"></p>
+                <div id="doctorList"></div>
+            </div>
         </div>
 
-        <!--  CHART SECTION -->
+        <!-- CHART SECTION -->
         <div class="card">
             <h2>Risk Score Diagram</h2>
-
-            <!-- REPLACED IMAGE WITH CANVAS -->
             <canvas id="riskChart" height="120"></canvas>
-
         </div>
 
     </div>
+
     <div class="card">
         <h2>Healthy Range Table</h2>
         <table>
@@ -187,12 +241,12 @@
 
     <div class="card">
         <h2>Risk Score Diagram</h2>
-        <img src="https://user-images.githubusercontent.com/81866123/154522547-a5316be8-7800-4e31-809d-2eb02ca8da77.png" height="700" width="550">
+        <img src="https://user-images.githubusercontent.com/81866123/154522547-a5316be8-7800-4e31-809d-2eb02ca8da77.png" style="max-width:100%;">
     </div>
 
     <div class="card">
         <h2>Proposed Approach Neural Network Implementation</h2>
-        <img src="https://www.researchgate.net/profile/Annamalai-Suresh/publication/322078155/figure/fig1/AS:576127194615808@1514370835210/Figure-1-Proposed-Approach-Neural-Network-Implementation.png" height="600" width="550">
+        <img src="https://www.researchgate.net/profile/Annamalai-Suresh/publication/322078155/figure/fig1/AS:576127194615808@1514370835210/Figure-1-Proposed-Approach-Neural-Network-Implementation.png" style="max-width:100%;">
     </div>
 
     <div class="card">
@@ -217,15 +271,15 @@
 
         <h2>Conclusion</h2>
         <p>The principle target of this examination is to assess the utilization of artificial neural
-            network with Multilayer perceptron neural network in analysis of heart diseases.The
+            network with Multilayer perceptron neural network in analysis of heart diseases. The
             performance of back propagation neural network with the prediction accuracy is
             satisfactory but to increase the level of accuracy and to know the type of heart disease the
-            CBR technique is integrated with ANN.So the accuracy of 97% is adapted by using the old
+            CBR technique is integrated with ANN. So the accuracy of 97% is adapted by using the old
             patient records. In this paper CBR is not only used to increase the accuracy but also to
             predict the type of heart disease. With this output of CBR which has not only the type of
             heart disease but also the medicine prescribed is used to know the medicine by
             comparing it with the original medicine and the medicines given by the RBF (Radial Basis
-            Function).The medicine prescribed by the above method gives 98% comparatively.</p>
+            Function). The medicine prescribed by the above method gives 98% comparatively.</p>
     </div>
 
 </div>
@@ -235,56 +289,206 @@
 <script>
     let chart;
 
+    // State, District and Doctor Database
+    const doctorDatabase = {
+        "Uttar Pradesh": {
+            "Lucknow": [
+                {
+                    name: "Dr. Aditya Kapoor (Senior Cardiologist)",
+                    hospital: "SGPGI Cardiology Department, Raebareli Road, Lucknow",
+                    timing: "Mon - Sat: 09:00 AM - 02:00 PM",
+                    mapQuery: "SGPGI+Cardiology+Lucknow"
+                },
+                {
+                    name: "Dr. R.K. Saran (Heart Specialist)",
+                    hospital: "Medanta Hospital, Shaheed Path, Gomti Nagar, Lucknow",
+                    timing: "Mon - Sat: 10:00 AM - 05:00 PM",
+                    mapQuery: "Medanta+Hospital+Lucknow"
+                }
+            ],
+            "Barabanki": [
+                {
+                    name: "Dr. S.K. Verma (MD, Cardiologist)",
+                    hospital: "District Hospital & Heart Care Center, Naka Satrikh, Barabanki",
+                    timing: "Mon - Sat: 10:00 AM - 03:00 PM",
+                    mapQuery: "District+Hospital+Barabanki"
+                }
+            ],
+            "Kanpur": [
+                {
+                    name: "Dr. Vinay Krishna (Cardiologist)",
+                    hospital: "LPS Institute of Cardiology, GSVM Medical College, Kanpur",
+                    timing: "Mon - Sat: 09:00 AM - 02:00 PM",
+                    mapQuery: "LPS+Institute+of+Cardiology+Kanpur"
+                }
+            ],
+            "Varanasi": [
+                {
+                    name: "Dr. Om Shankar (Head of Cardiology)",
+                    hospital: "Sir Sunderlal Hospital (BHU), Lanka, Varanasi",
+                    timing: "Mon - Sat: 09:00 AM - 01:30 PM",
+                    mapQuery: "Sir+Sunderlal+Hospital+BHU+Varanasi"
+                }
+            ]
+        },
+        "Delhi": {
+            "New Delhi": [
+                {
+                    name: "Dr. Balram Bhargava (Cardiologist)",
+                    hospital: "AIIMS Cardio-Thoracic Centre, Ansari Nagar, New Delhi",
+                    timing: "Mon - Fri: 09:00 AM - 01:00 PM",
+                    mapQuery: "AIIMS+Cardiology+New+Delhi"
+                }
+            ],
+            "South Delhi": [
+                {
+                    name: "Dr. Ashok Seth (Chairman, Cardiac Sciences)",
+                    hospital: "Fortis Escorts Heart Institute, Okhla Road, New Delhi",
+                    timing: "Mon - Sat: 10:00 AM - 04:00 PM",
+                    mapQuery: "Fortis+Escorts+Heart+Institute+New+Delhi"
+                }
+            ]
+        },
+        "Maharashtra": {
+            "Mumbai": [
+                {
+                    name: "Dr. Ramakanta Panda (Cardiac Surgeon)",
+                    hospital: "Asian Heart Institute, Bandra Kurla Complex, Mumbai",
+                    timing: "Mon - Sat: 10:00 AM - 05:00 PM",
+                    mapQuery: "Asian+Heart+Institute+Mumbai"
+                }
+            ],
+            "Pune": [
+                {
+                    name: "Dr. Ranjit Jagtap (Cardiologist)",
+                    hospital: "Ruby Hall Clinic, Sassoon Road, Pune",
+                    timing: "Mon - Sat: 11:00 AM - 04:00 PM",
+                    mapQuery: "Ruby+Hall+Clinic+Pune"
+                }
+            ]
+        },
+        "Bihar": {
+            "Patna": [
+                {
+                    name: "Dr. Prabhat Kumar (Cardiologist)",
+                    hospital: "Indira Gandhi Institute of Cardiology (IGIC), PMCH Campus, Patna",
+                    timing: "Mon - Sat: 09:00 AM - 02:00 PM",
+                    mapQuery: "Indira+Gandhi+Institute+of+Cardiology+Patna"
+                }
+            ]
+        }
+    };
+
+    // Update Districts when State changes
+    function updateDistricts() {
+        const state = document.getElementById("stateSelect").value;
+        const districtSelect = document.getElementById("districtSelect");
+        districtSelect.innerHTML = '<option value="">-- Select District --</option>';
+
+        if (state && doctorDatabase[state]) {
+            const districts = Object.keys(doctorDatabase[state]);
+            districts.forEach(district => {
+                const option = document.createElement("option");
+                option.value = district;
+                option.textContent = district;
+                districtSelect.appendChild(option);
+            });
+        }
+    }
+
     function predictRisk(){
+        let state = document.getElementById('stateSelect').value;
+        let district = document.getElementById('districtSelect').value;
 
-        let age=+document.getElementById('age').value||0;
-        let bp=+document.getElementById('bp').value||0;
-        let chol=+document.getElementById('chol').value||0;
-        let bmi=+document.getElementById('bmi').value||0;
-        let sugar=+document.getElementById('sugar').value||0;
-        let hr=+document.getElementById('hr').value||0;
-        let ecg=+document.getElementById('ecg').value;
+        let age = +document.getElementById('age').value || 0;
+        let bp = +document.getElementById('bp').value || 0;
+        let chol = +document.getElementById('chol').value || 0;
+        let bmi = +document.getElementById('bmi').value || 0;
+        let sugar = +document.getElementById('sugar').value || 0;
+        let hr = +document.getElementById('hr').value || 0;
+        let ecg = +document.getElementById('ecg').value;
 
-        let score=0;
+        let score = 0;
 
-        if(age>50)score++;
-        if(bp>140)score++;
-        if(chol>=240)score++;
-        if(bmi>=30)score++;
-        if(sugar>=126)score++;
-        if(hr<60||hr>100)score++;
-        if(ecg==1)score++;
+        if(age > 50) score++;
+        if(bp > 140) score++;
+        if(chol >= 240) score++;
+        if(bmi >= 30) score++;
+        if(sugar >= 126) score++;
+        if(hr < 60 || hr > 100) score++;
+        if(ecg == 1) score++;
 
-        let msg='Low Risk';
-        if(score>=5)msg='High Risk';
-        else if(score>=3)msg='Medium Risk';
+        let msg = 'Low Risk';
+        let outputDiv = document.getElementById('output');
+        let docBox = document.getElementById('doctorRecommendation');
+        let docList = document.getElementById('doctorList');
+        let adviceText = document.getElementById('riskAdviceText');
 
-        document.getElementById('output').innerText =
-            'Prediction Result: '+msg+' (Score: '+score+')';
+        if(score >= 5) {
+            msg = 'High Risk';
+            outputDiv.style.background = '#ffebee';
+            outputDiv.style.color = '#c62828';
+        } else if(score >= 3) {
+            msg = 'Medium Risk';
+            outputDiv.style.background = '#fff3e0';
+            outputDiv.style.color = '#e65100';
+        } else {
+            outputDiv.style.background = '#e8f5e9';
+            outputDiv.style.color = '#2e7d32';
+        }
 
-        let ctx=document.getElementById('riskChart').getContext('2d');
+        outputDiv.innerText = 'Prediction Result: ' + msg + ' (Score: ' + score + '/7)';
 
+        // Show Doctor Recommendation if Medium or High Risk
+        if(score >= 3) {
+            docBox.style.display = 'block';
+            docList.innerHTML = '';
+
+            if(!state || !district) {
+                adviceText.innerHTML = '<b>आपका रिस्क स्तर अधिक है!</b> कृपया ऊपर अपना <b>State (राज्य)</b> और <b>District (जिला)</b> चुनें ताकि आपके नज़दीकी डॉक्टर का पता और समय दिखाया जा सके।';
+            } else {
+                adviceText.innerHTML = `<b>${district}, ${state}</b> में आपके नज़दीकी हृदय रोग विशेषज्ञ (Cardiologists) नीचे दिए गए हैं। कृपया जल्द से जल्द संपर्क करें:`;
+                
+                let doctors = doctorDatabase[state][district];
+                doctors.forEach(doc => {
+                    docList.innerHTML += `
+                        <div class="doctor-card">
+                            <h4 style="margin:0 0 5px 0;color:#c62828;">👨‍⚕️ ${doc.name}</h4>
+                            <p style="margin:4px 0;"><b>🏥 पता (Location):</b> ${doc.hospital}</p>
+                            <p style="margin:4px 0;"><b>🕒 मिलने का समय (Timing):</b> ${doc.timing}</p>
+                            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${doc.mapQuery}" target="_blank">📍 Google Maps पर लोकेशन देखें</a>
+                        </div>
+                    `;
+                });
+            }
+        } else {
+            // Hide doctor box if Low Risk
+            docBox.style.display = 'none';
+        }
+
+        // Render Chart
+        let ctx = document.getElementById('riskChart').getContext('2d');
         if(chart){
             chart.destroy();
         }
 
-        chart=new Chart(ctx,{
-            type:'bar',
-            data:{
-                labels:['Age','BP','Chol','BMI','Sugar','HR'],
-                datasets:[{
-                    label:'Patient Values',
-                    data:[age,bp,chol,bmi,sugar,hr],
-                    backgroundColor:[
-                        '#c62828','#1565c0','#2e7d32',
-                        '#ff8f00','#6a1b9a','#00838f'
+        chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Age', 'BP', 'Chol', 'BMI', 'Sugar', 'HR'],
+                datasets: [{
+                    label: 'Patient Values',
+                    data: [age, bp, chol, bmi, sugar, hr],
+                    backgroundColor: [
+                        '#c62828', '#1565c0', '#2e7d32',
+                        '#ff8f00', '#6a1b9a', '#00838f'
                     ]
                 }]
             },
-            options:{
-                responsive:true,
-                plugins:{
-                    legend:{display:true}
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true }
                 }
             }
         });
